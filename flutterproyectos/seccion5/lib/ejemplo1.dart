@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const Ejemplo1App());
+}
+
+class Ejemplo1App extends StatelessWidget {
+  const Ejemplo1App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CantidadScreen(),
+    );
+  }
+}
+
+class CantidadScreen extends StatelessWidget {
+  const CantidadScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Selector de cantidad'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+      body: const Center(
+        child: SelectorCantidad(),
+      ),
+    );
+  }
+}
+
+class SelectorCantidad extends StatefulWidget {
+  const SelectorCantidad({super.key});
+
+  @override
+  State<SelectorCantidad> createState() => _SelectorCantidadState();
+}
+
+class _SelectorCantidadState extends State<SelectorCantidad> {
+  int cantidad = 1;
+
+  void incrementar() {
+    setState(() {
+      cantidad++;
+    });
+  }
+
+  void decrementar() {
+    if (cantidad > 1) {
+      setState(() {
+        cantidad--;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          onPressed: decrementar,
+          icon: const Icon(Icons.remove),
+        ),
+        const SizedBox(width: 20),
+        Text(
+          '$cantidad',
+          style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(width: 20),
+        IconButton(
+          onPressed: incrementar,
+          icon: const Icon(Icons.add),
+        ),
+      ],
+    );
+  }
+}

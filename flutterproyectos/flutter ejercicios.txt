@@ -1,0 +1,187 @@
+======================================
+=================EJ01=================
+======================================
+
+void main() {
+  
+  var nombre = "Ana";
+  var edad = 20;
+  double altura = 1.68;
+  bool estudiante = true;
+
+  print('$nombre tiene $edad años, mide $altura m y es estudiante: $estudiante');
+
+  dynamic dato;
+
+  dato = "Hola, soy un texto";
+  print('Valor como String: $dato');
+
+  dato = 42;
+  print('Valor como int: $dato');
+
+  dato = false;
+  print('Valor como bool: $dato');
+  
+}
+
+======================================
+=================EJ02=================
+======================================
+
+void main() {
+  List<String> lenguajes = [
+    'Java',
+    'Dart',
+    'Python',
+    'JavaScript'
+  ];
+
+  for (String lenguaje in lenguajes) {
+    print('Lenguaje: $lenguaje');
+  }
+}
+
+======================================
+=================EJ03=================
+======================================
+
+void main() {
+  String? correo;
+
+  print(correo ?? 'Correo no disponible');
+
+  correo = 'alumno@centro.es';
+
+  print(correo ?? 'Correo no disponible');
+
+  print('Longitud del correo: ${correo?.length}');
+}
+
+======================================
+=================EJ04=================
+======================================
+
+int calcularDoble(int numero) => numero * 2;
+
+void mostrarResultado(int numero) {
+  int resultado = calcularDoble(numero);
+  print('El doble de $numero es $resultado');
+}
+
+void main() {
+  mostrarResultado(7);
+  mostrarResultado(15);
+  mostrarResultado(100);
+  mostrarResultado(0);
+}
+
+======================================
+=================EJ05=================
+======================================
+
+void saludar(String nombre, [String saludo = 'Hola']) {
+  print('$saludo $nombre');
+}
+
+void main() {
+  saludar('Ana');
+  saludar('Pedro', 'Hola que tal');
+}
+
+======================================
+=================EJ06=================
+======================================
+
+void main() {
+  mostrarAlumno(
+    nombre: 'Ana',
+    curso: '2º DAM'
+  );
+
+  mostrarAlumno(
+    nombre: 'Luis',
+    curso: '2º DAM',
+    edad: 22
+  );
+}
+
+void mostrarAlumno({required String nombre, required String curso, int edad = 18,}) {
+  print('Alumno: $nombre. Curso: $curso. Edad: $edad.');
+}
+
+======================================
+=================EJ07=================
+======================================
+
+void main() {
+  List<String> palabras = ['Flutter', 'Dart', 'Android', 'Aplicacion'];
+
+  print('--- Conteo de vocales ---');
+  procesarCadenas(palabras, contarVocales);
+
+  print('\n--- Longitud de cadenas ---');
+  procesarCadenas(palabras, (String s) => s.length);
+}
+
+void procesarCadenas(List<String> lista, int Function(String) callback) {
+  for (var palabra in lista) {
+    int resultado = callback(palabra);
+    
+    String etiqueta = resultado == 1 ? 'vocal' : 'vocales';
+    
+    if (callback == contarVocales) {
+      print('$palabra -> $resultado $etiqueta');
+    } else {
+      print('$palabra -> $resultado caracteres');
+    }
+  }
+}
+
+int contarVocales(String cadena) {
+  int contador = 0;
+  String vocales = 'aeiouAEIOU';
+  
+  for (var char in cadena.split('')) {
+    if (vocales.contains(char)) {
+      contador++;
+    }
+  }
+  return contador;
+}
+
+======================================
+=================EJ08=================
+======================================
+
+class Producto {
+  String nombre;
+  double precio;
+  bool disponible;
+
+  Producto({
+    required this.nombre, required this.precio, this.disponible = true});
+
+  void mostrarDatos() {
+    print('Producto: $nombre');
+    print('Precio: $precio €');
+    print('Disponible: $disponible');
+    print('');
+  }
+}
+
+void main() {
+  var producto1 = Producto(
+    nombre: 'Teclado',
+    precio: 39.95,
+  );
+
+  var producto2 = Producto(
+    nombre: 'Ratón inalámbrico',
+    precio: 25.50,
+    disponible: false,
+  );
+  
+  producto1.mostrarDatos();
+  producto2.mostrarDatos();
+}
+
