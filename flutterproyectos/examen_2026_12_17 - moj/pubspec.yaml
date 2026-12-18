@@ -1,15 +1,14 @@
-name: examen_moj_17122026
+name: examen_2026_12_17
 description: "A new Flutter project."
 publish_to: 'none'
 version: 0.1.0+1
 
 environment:
-  sdk: ^3.13.4
+  sdk: ^3.12.2
 
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.1.0
 
 dev_dependencies:
   flutter_test:
